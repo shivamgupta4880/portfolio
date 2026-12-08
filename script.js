@@ -1176,7 +1176,7 @@
       gsap.set(chapters.slice(1), { opacity: 0, y: 40 });
       const stl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: story, start: 'top top', end: '+=300%', pin: '.story-pin', scrub: true },
+        scrollTrigger: { trigger: story, start: 'top top', end: `+=${chapters.length * 75}%`, pin: '.story-pin', scrub: true },
       });
       stl.fromTo('.story-rail span', { scaleY: 0 }, { scaleY: 1, duration: 1 }, 0)
         .fromTo('.headshot-scan', { top: '2%', opacity: 1 }, { top: '97%', duration: 0.16 }, 0)
@@ -1185,7 +1185,7 @@
         .fromTo('.headshot figcaption', { opacity: 0 }, { opacity: 1, duration: 0.05 }, 0.15);
       chapters.forEach((c, i) => {
         if (!i) return;
-        const at = i * 0.25;
+        const at = i / chapters.length;
         stl.to(chapters[i - 1], { opacity: 0, y: -40, duration: 0.06 }, at - 0.05)
           .to(c, { opacity: 1, y: 0, duration: 0.06 }, at);
       });
