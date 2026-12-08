@@ -237,11 +237,19 @@
       <div class="story-pin container">
         <div class="story-photo">
           <figure class="headshot glass" data-inspect="img#shivam">
-            <img src="assets/img/shivam.jpg" alt="Portrait of Shivam Gupta in a navy suit" width="400" height="400" loading="lazy" decoding="async">
+            <div class="headshot-frame">
+              <div class="headshot-media">
+                <img class="headshot-img" src="assets/img/shivam.jpg" alt="Portrait of Shivam Gupta in a navy suit" width="400" height="400" loading="lazy" decoding="async">
+                <img class="headshot-ghost" src="assets/img/shivam.jpg" alt="" aria-hidden="true" width="400" height="400" loading="lazy" decoding="async">
+                <span class="face-lock" aria-hidden="true"><i></i><i></i><i></i><i></i><b class="mono">face match</b></span>
+              </div>
+              <span class="headshot-sweep" aria-hidden="true"></span>
+              <span class="headshot-glare" aria-hidden="true"></span>
+            </div>
             <span class="headshot-scan" aria-hidden="true"></span>
             <span class="corner c-tl" aria-hidden="true"></span><span class="corner c-tr" aria-hidden="true"></span>
             <span class="corner c-bl" aria-hidden="true"></span><span class="corner c-br" aria-hidden="true"></span>
-            <figcaption class="mono">user: shivam.gupta <b>✓ authenticated</b></figcaption>
+            <figcaption class="mono">user: shivam.gupta <b class="auth-state">✓ authenticated</b></figcaption>
           </figure>
         </div>
         <div class="story-text">

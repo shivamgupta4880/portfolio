@@ -295,6 +295,79 @@
     });
   }
 
+  /* ---------- Headshot: tilt, face lock, glitch ---------- */
+  function initHeadshot() {
+    const fig = $('.headshot');
+    if (!fig) return;
+    const frame = $('.headshot-frame', fig);
+    const img = $('.headshot-img', fig);
+    const lock = $('.face-lock', fig);
+    const state = $('.auth-state', fig);
+    const FACE = { x0: 0.39, y0: 0.15, x1: 0.61, y1: 0.41 }; // face in the source photo (0–1)
+
+    // Position the face box with the same object-fit: cover / object-position 50% 22% math as the img.
+    const placeLock = () => {
+      const W = frame.clientWidth, H = frame.clientHeight;
+      const nw = img.naturalWidth || 400, nh = img.naturalHeight || 400;
+      const k = Math.max(W / nw, H / nh);
+      const rw = nw * k, rh = nh * k;
+      const ox = (W - rw) * 0.5, oy = (H - rh) * 0.22;
+      lock.style.setProperty('--fx', `${ox + FACE.x0 * rw}px`);
+      lock.style.setProperty('--fy', `${oy + FACE.y0 * rh}px`);
+      lock.style.setProperty('--fw', `${(FACE.x1 - FACE.x0) * rw}px`);
+      lock.style.setProperty('--fh', `${(FACE.y1 - FACE.y0) * rh}px`);
+    };
+    placeLock();
+    img.addEventListener('load', placeLock);
+    addEventListener('resize', placeLock);
+
+    const glitch = () => {
+      if (reduced()) return;
+      fig.classList.remove('is-glitch');
+      void fig.offsetWidth;
+      fig.classList.add('is-glitch');
+      setTimeout(() => fig.classList.remove('is-glitch'), 520);
+    };
+
+    // Scanning → locked the first time the photo is properly on screen.
+    state.textContent = 'scanning…';
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      setTimeout(() => {
+        fig.classList.add('is-locked');
+        state.textContent = '✓ authenticated';
+        glitch();
+      }, reduced() ? 0 : 900);
+    }, { threshold: 0.55 }).observe(fig);
+
+    // Tilt + parallax + glare, only for a real mouse.
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    let raf = 0;
+    fig.addEventListener('pointerenter', () => { fig.classList.add('is-tracking'); fig.style.setProperty('--glare', '1'); glitch(); });
+    fig.addEventListener('pointermove', (e) => {
+      if (reduced()) return;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = fig.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        fig.style.setProperty('--ry', `${nx * 10}deg`);
+        fig.style.setProperty('--rx', `${-ny * 8}deg`);
+        fig.style.setProperty('--px', `${-nx * 14}px`);
+        fig.style.setProperty('--py', `${-ny * 14}px`);
+        fig.style.setProperty('--gx', `${(nx + 0.5) * 100}%`);
+        fig.style.setProperty('--gy', `${(ny + 0.5) * 100}%`);
+      });
+    });
+    fig.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(raf);
+      fig.classList.remove('is-tracking');
+      ['--rx', '--ry', '--px', '--py'].forEach((k) => fig.style.removeProperty(k));
+      fig.style.setProperty('--glare', '0');
+    });
+  }
+
   /* ---------- 7. Procedural scenes (stand-ins until the Seedance clips land) ---------- */
   const VW = 1600, VH = 900;
   const C = { violet: '123,92,255', soft: '168,144,255', signal: '61,255,154', defect: '255,77,46', amber: '255,181,71', bone: '238,237,242', white: '241,255,247' };
@@ -1160,6 +1233,7 @@
   initNav();
   initReports(playground);
   initSkip();
+  initHeadshot();
   initSpy();
   initBoardToggle(playground);
   new Terminal($('.terminal'));
