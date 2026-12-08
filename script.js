@@ -866,7 +866,7 @@
       const tpl = document.getElementById(card.dataset.report);
       if (!tpl) return;
       body.replaceChildren(tpl.content.cloneNode(true));
-      url.textContent = `https://shivam.gupta/work/${card.dataset.report.replace('rep-', '')}`;
+      url.textContent = `https://shivamguptadev.me/work/${card.dataset.report.replace('rep-', '')}`;
       lastCard = card;
       root.classList.add('modal-open');
       scrollLock(true);
@@ -1022,6 +1022,8 @@
 
   /* ---------- 13. Footer ---------- */
   function initFooter() {
+    const year = $('#year');
+    if (year) year.textContent = new Date().getFullYear();
     const clock = $('#clock');
     const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
     const tickClock = () => { clock.textContent = fmt.format(new Date()); };
