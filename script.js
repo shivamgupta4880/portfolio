@@ -100,6 +100,7 @@
 
   /* ---------- 3. Lenis smooth scroll ---------- */
   let lenis = null;
+  let heroTl = null;
   function initLenis() {
     if (reduced() || !window.Lenis || !mqFine.matches) return;
     lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
@@ -126,7 +127,7 @@
       if (!target) return;
       e.preventDefault();
       closeMenu();
-      if (lenis) lenis.scrollTo(target, { duration: 1.6 });
+      if (lenis) lenis.scrollTo(target, { duration: 1.6, offset: -24 });
       else target.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
     });
 
@@ -248,6 +249,50 @@
       scrollLock(open);
     });
     addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+  }
+
+  /* ---------- Skip intro, scroll-spy, board view toggle ---------- */
+  function initSkip() {
+    const btn = $('.intro-skip');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const st = heroTl && heroTl.scrollTrigger;
+      const y = st ? st.end : $('.stats').offsetTop;
+      if (lenis) lenis.scrollTo(y, { duration: 1.2 });
+      else scrollTo({ top: y, behavior: reduced() ? 'auto' : 'smooth' });
+    });
+  }
+
+  function initSpy() {
+    const links = $$('.nav-links a');
+    const map = { '#story': '#story', '#services': '#services', '#board': '#work', '#hire': '#contact' };
+    links.forEach((a) => {
+      const sel = map[a.getAttribute('href')];
+      const sec = sel && $(sel);
+      if (!sec) return;
+      ScrollTrigger.create({
+        trigger: sec, start: 'top 55%', end: 'bottom 45%', refreshPriority: -10,
+        onToggle: (self) => {
+          a.classList.toggle('is-active', self.isActive);
+          if (self.isActive) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        },
+      });
+    });
+  }
+
+  function initBoardToggle(pg) {
+    const btn = $('.board-toggle');
+    const hint = $('.win-hint');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const toGrid = pg.enabled;
+      if (toGrid) pg.disable();
+      else { pg.enable(); pg.start(); }
+      btn.textContent = toGrid ? 'Toss the cards' : 'Grid view';
+      btn.setAttribute('aria-pressed', String(toGrid));
+      hint.textContent = toGrid ? 'click a card to inspect' : 'drag · throw · click to inspect';
+      ScrollTrigger.refresh();
+    });
   }
 
   /* ---------- 7. Procedural scenes (stand-ins until the Seedance clips land) ---------- */
@@ -1114,6 +1159,9 @@
   initGlow();
   initNav();
   initReports(playground);
+  initSkip();
+  initSpy();
+  initBoardToggle(playground);
   new Terminal($('.terminal'));
   initForm();
   initFooter();
@@ -1137,9 +1185,9 @@
       gsap.set(win, { opacity: 0, scale: 0.78 });
       gsap.set(chars, { yPercent: 115 });
       gsap.set(rest, { opacity: 0, y: 24 });
-      gsap.timeline({
+      heroTl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=260%', pin: '.hero-pin', scrub: true, anticipatePin: 1 },
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=180%', pin: '.hero-pin', scrub: true, anticipatePin: 1 },
       })
         .to(st, { p: 1, duration: 0.8, onUpdate: () => { stages.hero.progress = st.p; } }, 0)
         .to('.hero-intro', { opacity: 0, y: 20, duration: 0.06 }, 0.02)
@@ -1160,7 +1208,7 @@
       const words = $$('.mission-text .w');
       gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: '.mission', start: 'top top', end: '+=170%', pin: '.mission-pin', scrub: true },
+        scrollTrigger: { trigger: '.mission', start: 'top top', end: '+=120%', pin: '.mission-pin', scrub: true },
       })
         .to('.letterbox', { scaleY: 1, duration: 0.08 }, 0)
         .fromTo(words, { opacity: 0.12, textShadow: '0 0 0px rgba(123,92,255,0)' }, { opacity: 1, textShadow: '0 0 40px rgba(123,92,255,0.55)', stagger: 0.05, duration: 0.08 }, 0.06)
@@ -1176,7 +1224,7 @@
       gsap.set(chapters.slice(1), { opacity: 0, y: 40 });
       const stl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: story, start: 'top top', end: `+=${chapters.length * 75}%`, pin: '.story-pin', scrub: true },
+        scrollTrigger: { trigger: story, start: 'top top', end: `+=${chapters.length * 60}%`, pin: '.story-pin', scrub: true },
       });
       stl.fromTo('.story-rail span', { scaleY: 0 }, { scaleY: 1, duration: 1 }, 0)
         .fromTo('.headshot-scan', { top: '2%', opacity: 1 }, { top: '97%', duration: 0.16 }, 0)
@@ -1194,7 +1242,7 @@
       const wst = { p: 0 };
       gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: '.work-pin', start: 'top top', end: '+=180%', pin: true, scrub: true },
+        scrollTrigger: { trigger: '.work-pin', start: 'top top', end: '+=120%', pin: true, scrub: true },
       })
         .to(wst, { p: 1, duration: 1, onUpdate: () => { stages.work.progress = wst.p; } }, 0)
         .from('.work-title .line-inner', { yPercent: 115, duration: 0.14, stagger: 0.05, ease: 'power3.out' }, 0.04)
@@ -1209,7 +1257,7 @@
       const ccaps = $$('.contact-caption span');
       gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: '.contact-pin', start: 'top top', end: '+=200%', pin: true, scrub: true },
+        scrollTrigger: { trigger: '.contact-pin', start: 'top top', end: '+=130%', pin: true, scrub: true },
       })
         .to(cst, { p: 1, duration: 0.86, onUpdate: () => { stages.contact.progress = cst.p; } }, 0)
         .fromTo(ccaps[0], { opacity: 0 }, { opacity: 1, duration: 0.05 }, 0.05)

@@ -73,12 +73,12 @@
     <nav class="nav-pill glass" aria-label="Primary">
       <a href="#top" class="nav-logo" data-inspect="a.home">SG</a>
       <ul class="nav-links">
-        <li><a href="#work" data-roll>Work</a></li>
+        <li><a href="#board" data-roll>Work</a></li>
         <li><a href="#story" data-roll>Story</a></li>
         <li><a href="#services" data-roll>Services</a></li>
-        <li><a href="#contact" data-roll>Contact</a></li>
+        <li><a href="#hire" data-roll>Contact</a></li>
       </ul>
-      <a href="#contact" class="nav-cta" data-magnetic><span class="status-dot"></span>Hire me</a>
+      <a href="#hire" class="nav-cta" data-magnetic><span class="status-dot"></span>Hire me</a>
       <button class="nav-menu" type="button" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span><span class="sr-only">Menu</span>
       </button>
@@ -91,10 +91,10 @@
 
   <div class="mobile-menu" id="mobile-menu" hidden>
     <ul>
-      <li><a href="#work">Work</a></li>
+      <li><a href="#board">Work</a></li>
       <li><a href="#story">Story</a></li>
       <li><a href="#services">Services</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#hire">Contact</a></li>
     </ul>
     <p class="mono">team@ssglobalai.com</p>
   </div>
@@ -118,9 +118,15 @@
           <span>// deployed to production <b>✓</b></span>
         </div>
 
-        <div class="hero-intro" aria-hidden="true">
-          <p class="mono">Shivam Gupta — Software Engineer · Full Stack, DevOps &amp; AI Evaluation</p>
-          <p class="scroll-cue mono">scroll to deploy <span class="caret"></span></p>
+        <div class="hero-intro">
+          <div class="intro-id" aria-hidden="true">
+            <p class="intro-name">Shivam Gupta</p>
+            <p class="intro-role">Software engineer for full-stack apps, cloud infrastructure and AI evaluation, based in New Delhi.</p>
+          </div>
+          <div class="intro-foot">
+            <p class="scroll-cue mono" aria-hidden="true">scroll to deploy <span class="caret"></span></p>
+            <button class="intro-skip" type="button">Skip intro</button>
+          </div>
         </div>
 
         <div class="hero-window glass">
@@ -143,8 +149,8 @@
                 <li>aws <b>✓</b></li>
               </ul>
               <div class="hero-actions">
-                <a href="#work" class="btn btn-primary" data-magnetic>See the work <span aria-hidden="true">→</span></a>
-                <a href="#contact" class="btn btn-ghost" data-magnetic>Hire me</a>
+                <a href="#board" class="btn btn-primary" data-magnetic>See the work <span aria-hidden="true">→</span></a>
+                <a href="#hire" class="btn btn-ghost" data-magnetic>Hire me</a>
               </div>
             </div>
           </div>
@@ -344,13 +350,14 @@
         </div>
       </div>
 
-      <div class="playground-wrap container">
+      <div class="playground-wrap container" id="board">
         <div class="browser glass">
           <div class="win-bar">
             <span class="tl"><i></i><i></i><i></i></span>
             <span class="win-tab mono">Deploy Board</span>
             <span class="win-url mono">https://shivam.gupta/work</span>
             <span class="win-hint mono">drag · throw · click to inspect</span>
+            <button class="board-toggle mono" type="button" aria-pressed="false">Grid view</button>
           </div>
           <div class="playground" id="playground">
             <p class="playground-joke" aria-hidden="true">Go ahead, <em>stress-test it.</em></p>
@@ -593,7 +600,7 @@
         <div class="bloom" aria-hidden="true"></div>
       </div>
 
-      <div class="contact-panel-wrap container">
+      <div class="contact-panel-wrap container" id="hire">
         <div class="contact-panel glass">
           <div class="contact-left">
             <p class="eyebrow mono"><span class="status-dot"></span>// ready to deploy</p>
@@ -659,10 +666,10 @@
       <div>
         <p class="eyebrow mono">// navigate</p>
         <ul>
-          <li><a href="#work" data-roll>Work</a></li>
+          <li><a href="#board" data-roll>Work</a></li>
           <li><a href="#story" data-roll>Story</a></li>
           <li><a href="#services" data-roll>Services</a></li>
-          <li><a href="#contact" data-roll>Contact</a></li>
+          <li><a href="#hire" data-roll>Contact</a></li>
         </ul>
       </div>
       <div>
